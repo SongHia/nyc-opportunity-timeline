@@ -97,7 +97,8 @@ footer a,header a{color:#fff;text-underline-offset:3px;font-weight:600}header a:
 </main>
 <footer><div class="in"><h2>About this transcription</h2><ul>
 <li>This is an unofficial copy, transcribed from photos of the office’s timeline wall. Wording and milestone types follow the printed cards.</li>
-<li>Staff additions were handwritten and had no printed date. Each one sits under the year it was posted closest to.</li>
+<li>Most staff additions were handwritten notes with no printed date. Each one sits under the year it was posted closest to.</li>
+<li>Four staff additions were not on the wall: the ACCESS NYC awards from 2017 to 2020, added afterward.</li>
 <li>“Starred on the wall” means someone put a star sticker on that card.</li>
 <li>Entries marked “Check” were too small or blurred to read with confidence. Where the year tag was unclear, the entry is placed by its position on the wall.</li>
 </ul><p id="by">Made with AI by <a href="https://songhia.com">Song</a>, an NYC Opportunity alum. <a href="https://github.com/SongHia/nyc-opportunity-timeline">View the code on GitHub</a></p></div></footer>
@@ -150,6 +151,7 @@ const M=[
 [2017,'D','Launched **Worker Connect** mobile-responsive interface'],
 [2017,'X','Service Design Studio Office Hours!'],
 [2017,'X','NYC Men Teach eval'],
+[2017,'X','ACCESS NYC wins Best Application Serving the Public from the Center for Digital Government'],
 [2018,'P','Prototyped **ACCESS NYC** for the Public Engagement Unit'],
 [2018,'R','Released **Paycheck Plus** evaluation'],
 [2018,'N','**Growing Up NYC** awarded Adobe Government Creativity Award',1],
@@ -157,18 +159,21 @@ const M=[
 [2018,'P','Launched **Generation NYC**'],
 [2018,'X','Pathways to Prevention'],
 [2018,'X','NYCHA Rent Recertification portal'],
+[2018,'X','ACCESS NYC wins Best Multilingual Website at the Adobe Government Creativity Awards'],
 [2019,'P','Published **NYC Benefits Screening API**'],
 [2019,'P','Added mental health supports to **Jobs-Plus**'],
 [2019,'R','Released **NYC Men Teach** evaluation'],
 [2019,'E','Generated **$60m** in new utility discounts using NYCGov poverty data'],
 [2019,'X','Moved from Chase building to Nat’l Grid building',0,B+', 2018 and 2019'],
 [2019,'X','PATH center design'],
+[2019,'X','ACCESS NYC is the Constituent Services Winner in the AWS City on a Cloud Innovation Challenge'],
 [2020,'P','Launched **3-2-1 IMPACT** program with H+H'],
 [2020,'S','**CUNY ASAP** awarded Harvard Government Innovation Award'],
 [2020,'P','Launched **EquityNYC.gov**'],
 [2020,'E','Helped 25 agencies develop racial & social equity assessments/plans'],
 [2020,'D','Prototyped **My File NYC**'],
 [2020,'X','MOCJ and DOC for women in Rikers'],
+[2020,'X','ACCESS NYC wins Government Experience Award from the Center for Digital Government'],
 [2021,'D','Launched **Workforce Data Research Platform and Portal** (WDP)'],
 [2021,'E','Published analysis of COVID on low-income New Yorkers'],
 [2021,'P','Launched **Academy for Community Behavioral Health**'],
@@ -203,7 +208,7 @@ const M=[
 const $=i=>document.getElementById(i),ys=[...Array(21)].map((_,i)=>2006+i),norm=s=>s.toLowerCase().replace(/[^a-z0-9$]/g,'');
 const esc=s=>s.replace(/&/g,'&amp;'),fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const nx=M.filter(m=>m[1]=='X').length;
-$('sum').textContent=`${M.length-nx} printed milestones from 2006 to 2026, plus ${nx} staff additions that people wrote on sticky notes and posted to the wall.`;
+$('sum').textContent=`${M.length-nx} printed milestones from 2006 to 2026, plus ${nx} staff additions: ${nx-4} sticky notes posted to the wall and 4 awards added afterward.`;
 $('chart').innerHTML=ys.map(y=>`<a href="#y${y}" aria-label="${y}, ${M.filter(m=>m[0]==y).length} entries">${M.map((m,i)=>m[0]==y?`<i data-i="${i}" ${m[1]=='X'?'class="n"':`style="background:${T[m[1]][1]}"`}></i>`:'').reverse().join('')}<span><b>${innerWidth>760?y:'’'+String(y).slice(2)}</b></span></a>`).join('');
 $('tl').innerHTML=ys.map(y=>`<section class="yr" id="y${y}"><h2 tabindex="-1">${y}</h2><div class="g">${M.map((m,i)=>m[0]!=y?'':`<article class="m${m[1]=='X'?' s':''}" data-i="${i}" style="--c:${T[m[1]][1]}"><p>${fmt(m[2])}</p><div class="f">${m[3]?'<span class="star">★ Starred on the wall</span>':''}${m[4]?`<span class="ck">Check: ${m[4]}</span>`:''}<span class="k">${m[1]=='X'?'Staff addition':esc(T[m[1]][0])}</span></div></article>`).join('')}</div></section>`).join('');
 $('typ').innerHTML=Object.entries(T).map(([k,v])=>`<button class="t" data-k="${k}" aria-pressed="false" style="--c:${v[1]}">${esc(v[0])} (${M.filter(m=>m[1]==k).length})</button>`).join('');
