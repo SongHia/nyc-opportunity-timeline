@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC Opportunity timeline</title>
+<meta name="claude:search" content="An interactive year-by-year timeline of milestones from the Mayor's Office for Economic Opportunity, 2006 to 2026, transcribed from a wall display. Readers jump to a year, filter by milestone type, search, and follow a program across years. Printed milestones appear as white cards and handwritten staff additions as yellow sticky notes. Also: history wall, anniversary timeline, historical highlights.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Patrick+Hand&family=Source+Serif+4:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1430);--ink:light-dark(#0b1a4a,#eef1ff);--soft:light-dark(#4b5678,#b4bedf);--line:light-dark(#d5daea,#2c3866);--card:light-dark(#fff,#162048);--blue:#1746b0;--note:#fbe96b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#1746b0,#9db8ff);outline-offset:2px}
+html{scroll-padding-top:16px;scroll-behavior:smooth}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--blue);color:#fff;padding-block:clamp(28px,5vw,56px)}
+h1{margin:0;font-weight:700;font-size:clamp(32px,5.4vw,52px);line-height:1.05;letter-spacing:-.025em;max-width:19ch;text-wrap:balance}
+header p{margin:14px 0 0;max-width:62ch;font-size:17px}
+.stripes i{display:block;height:6px}
+</style>
+<header><div class="in"><h1>The Mayor’s Office for Economic Opportunity: Historical Highlights</h1>
+<p id="sum">Milestones from 2006 to 2026, with staff additions shown as yellow notes.</p>
+<p>From the timeline wall at the office’s 20th anniversary celebration. <a href="https://lnkd.in/p/g7bz_S6y">See the LinkedIn post</a> or <a href="https://www.nyc.gov/site/opportunity/index.page">visit the office’s website</a>.</p></div></header>
+<div class="stripes" aria-hidden="true"><i style="background:#5d6474"></i><i style="background:#d9606a"></i><i style="background:#eeb0bd"></i><i style="background:#ecc04f"></i><i style="background:#22806f"></i></div>
+<style>
+#chart{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:clamp(2px,.5vw,6px);padding-top:28px}
+#chart a{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:clamp(190px,24vw,250px);text-decoration:none;color:inherit;border-radius:4px}
+#chart a:hover{background:light-dark(#e9eefb,#1b2856)}
+#chart i{display:block;height:clamp(16px,2.1vw,23px);border-radius:3px;transition:opacity .15s}
+#chart i.off{opacity:.13}
+#chart i.n{background:var(--note);box-shadow:inset 0 0 0 1.5px #a88d00;border-radius:0;transform:rotate(-3deg)}
+#chart span{font-weight:600;font-size:14px;text-align:center;border-top:2px solid var(--ink);padding-top:5px;height:30px;white-space:nowrap;overflow:visible}
+#chart b{font-weight:600}
+@media(max-width:760px){#chart a:not(:nth-child(5n+1)) b{visibility:hidden}#chart span{display:flex;justify-content:center}}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+#tools{padding-block:26px 8px;display:grid;gap:16px}
+#tools h2{font-size:15px;font-weight:600;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{min-height:44px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:15px;text-align:left}
+.row button.t{background:var(--c);color:#111a35;border-color:transparent;font-weight:500}
+.row button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink);font-weight:600}
+#q{width:100%;max-width:520px;height:48px;padding:0 14px;border:1.5px solid var(--soft);border-radius:8px;background:var(--card);font-size:16px}
+#st{display:flex;gap:14px;align-items:center;min-height:44px;margin:0}
+#clr{background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:600}
+</style>
+<main class="in">
+<nav id="chart" aria-label="Jump to a year"></nav>
+<p class="hint">Each block is one entry. Tap a year to jump to it.</p>
+<section id="tools" aria-label="Filters">
+<div><h2><label for="q">Search</label></h2><input id="q" type="search" placeholder="Program, agency or award" autocomplete="off"></div>
+<div><h2>Follow a program</h2><div class="row" id="thr"></div></div>
+<div><h2>Filter by type</h2><div class="row" id="typ"></div></div>
+<p id="st"><span id="cnt" role="status"></span><button id="clr" hidden>Clear filters</button></p>
+</section>
+<style>
+.yr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding-block:28px;border-top:2px solid var(--ink)}
+.yr h2{margin:0;font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:.9;position:sticky;top:20px;align-self:start}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;align-items:stretch}
+.m{background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:0 2px 5px #0b1a4a1f;padding:18px 16px 14px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.m p{margin:0;font:400 20px/1.32 "Source Serif 4",Georgia,serif;text-wrap:balance}.m p b{font-weight:700}
+.k{align-self:flex-start;background:var(--c);color:#111a35;border-radius:6px;padding:3px 10px;font-size:14px;font-weight:600}
+.ck{font-size:14px;color:var(--soft);font-family:"Inter Tight",Helvetica,sans-serif}
+.f{display:grid;gap:8px}
+.s{background:var(--note);color:#1d1a06;border:0;border-radius:0;transform:rotate(-1.2deg);box-shadow:0 4px 9px #0b1a4a33}
+.s:nth-of-type(even){transform:rotate(1deg)}
+.s p{font:400 25px/1.2 "Patrick Hand","Comic Sans MS",cursive}
+.s .k{background:#1d1a06;color:#fff3a0}.s .ck{color:#4d4510}
+.star{color:light-dark(#8a6400,#f3cf62);font-size:14px;font-weight:600}
+@media(max-width:700px){.yr{grid-template-columns:minmax(0,1fr);gap:16px}.yr h2{position:static;font-size:60px}}
+#none{padding:32px 0;font-size:18px}
+footer{background:var(--blue);color:#fff;margin-top:40px;padding-block:32px}
+footer h2{margin:0 0 10px;font-size:24px}footer p,footer li{max-width:70ch}footer ul{padding-left:20px;margin:0;display:grid;gap:8px}
+footer a,header a{color:#fff;text-underline-offset:3px;font-weight:600}header a:focus-visible,footer a:focus-visible{outline-color:#fff}
+#by{margin:24px 0 0;padding-top:18px;border-top:1px solid #ffffff66;font-size:17px}
+</style>
+<div id="tl"></div><p id="none" hidden>No entries match. Try a shorter search or clear the filters.</p>
+</main>
+<footer><div class="in"><h2>About this transcription</h2><ul>
+<li>This is an unofficial copy, transcribed from photos of the office’s timeline wall. Wording and milestone types follow the printed cards.</li>
+<li>Staff additions were handwritten and had no printed date. Each one sits under the year it was posted closest to.</li>
+<li>“Starred on the wall” means someone put a star sticker on that card.</li>
+<li>Entries marked “Check” were too small or blurred to read with confidence. Where the year tag was unclear, the entry is placed by its position on the wall.</li>
+</ul><p id="by">Made with generative AI by <a href="https://songhia.com">Song</a>, an NYC Opportunity alum</p></div></footer>
+<script>{
+const T={O:['Organizational history','#84c072'],P:['New program models & digital products','#eba9bd'],N:['National influence','#edc458'],R:['Research & evaluations','#ab9bd0'],D:['Data integration & tools','#5fb3cb'],E:['Poverty & equity analysis','#80bcf0'],S:['Service innovations','#ea8286'],X:['Staff additions','#fbe96b']};
+const Y='year tag unclear',B='posted between two years';
+// year, type, text (**bold** as printed), starred, what to check
+const M=[
+[2006,'O','Created **NYC Center for Economic Opportunity** (CEO)'],
+[2006,'O','Launched the first CEO initiative, the **Office of Financial Empowerment**'],
+[2006,'P','Launched **ACCESS NYC**'],
+[2006,'N','**ACCESS NYC** wins NYC Excellence in Technology Award',1],
+[2007,'P','Launched **Opportunity NYC**, the nation’s first conditional cash transfer program'],
+[2007,'P','First group of **CUNY ASAP** students started classes'],
+[2007,'N','**ACCESS NYC** wins Best of NYS Center for Digital Government Award',1],
+[2007,'N','**ACCESS NYC** wins 2007 Citizens Budget Commission Prize',1],
+[2008,'O','**HHS-Connect** officially established by Mayor Bloomberg'],
+[2008,'P','Launched the **Common Client Index**'],
+[2008,'E','Released first report on an alternative poverty measure'],
+[2009,'R','Released “Early Achievements & Lessons Learned”',0,Y],
+[2009,'N','Used Federal stimulus funds to scale-up Sector-Focused Career Centers and Advance at Work with SBS'],
+[2010,'D','Launched **Worker Connect portal**'],
+[2010,'N','Received 5-year **Social Innovation Fund** award to expand employment programs',1],
+[2010,'R','**CUNY ASAP** surpassed graduation targets'],
+[2010,'N','**HHS Connect’s** innovation recognized at Computerworld’s Laureate Awards ceremony',1],
+[2011,'N','Won **“Innovations in American Government”** award from Harvard University Center for Democratic Governance'],
+[2011,'P','HHS Connect launched DHS Cares with DHS'],
+[2011,'N','CEO won the **Citizens Budget Commission’s Annual Prize for Public Service Innovation**',1],
+[2012,'O','CEO hosts policy forum on 5th anniversary',0,Y],
+[2012,'S','Federal funding expands NYC model **Jobs-Plus** nationwide',0,Y],
+[2012,'S','**CUNY ASAP** program served as the template for CUNY’s New Community College'],
+[2013,'D','Traffic on **ACCESS NYC** reached 3 million visitors since launch'],
+[2013,'P','CEO launched pilot program **Paycheck Plus**'],
+[2013,'R','**CUNY ASAP** evaluation shows taxpayer benefits and lower graduation costs'],
+[2014,'O','CEO & HHS Connect join **Mayor’s Office of Operations**'],
+[2014,'E','**NYC Poverty Measure Report** becomes Charter mandated'],
+[2014,'P','Launched the **Rockaway Jobs Center**'],
+[2015,'P','Designed the **College Persistence Initiative** with CUNY and ideas42'],
+[2015,'N','Awarded $6M federal grant: **Social Innovation Fund**',1],
+[2015,'E','Helped Mayor de Blasio establish/track NYC’s first concrete poverty reduction goal',0,Y],
+[2015,'S','Launched **Designing for Financial Empowerment**'],
+[2016,'D','Launched v1.0 of **IntelliMatch**'],
+[2016,'S','Launched **NYC Behavioral Design Team** with ideas42'],
+[2016,'P','Launched **Connections to Care** (C2C)'],
+[2016,'P','Launched **Growing Up NYC**'],
+[2017,'O','Created **Mayor’s Office for Economic Opportunity** (CEO+HHS Connect)'],
+[2017,'P','Launched **Save for College** “NYC Kids Rise”'],
+[2017,'S','Released the **Civic Service Design: Tools & Tactics**'],
+[2017,'S','Launched first-in-nation municipal **Service Design Studio**'],
+[2017,'D','Launched **Worker Connect** mobile-responsive interface'],
+[2017,'X','Service Design Studio Office Hours!'],
+[2017,'X','NYC Men Teach eval'],
+[2018,'P','Prototyped **ACCESS NYC** for the Public Engagement Unit'],
+[2018,'R','Released **Paycheck Plus** evaluation'],
+[2018,'N','**Growing Up NYC** awarded Adobe Government Creativity Award',1],
+[2018,'S','Partnered with ACS on service design to elevate family voice'],
+[2018,'P','Launched **Generation NYC**'],
+[2018,'X','Pathways to Prevention'],
+[2018,'X','NYCHA Rent Recertification portal'],
+[2019,'P','Published **NYC Benefits Screening API**'],
+[2019,'P','Added mental health supports to **Jobs-Plus**'],
+[2019,'R','Released **NYC Men Teach** evaluation'],
+[2019,'E','Generated **$60m** in new utility discounts using NYCGov poverty data'],
+[2019,'X','Moved from Chase building to Nat’l Grid building',0,B+', 2018 and 2019'],
+[2019,'X','PATH center design'],
+[2020,'P','Launched **3-2-1 IMPACT** program with H+H'],
+[2020,'S','**CUNY ASAP** awarded Harvard Government Innovation Award'],
+[2020,'P','Launched **EquityNYC.gov**'],
+[2020,'E','Helped 25 agencies develop racial & social equity assessments/plans'],
+[2020,'D','Prototyped **My File NYC**'],
+[2020,'X','MOCJ and DOC for women in Rikers'],
+[2021,'D','Launched **Workforce Data Research Platform and Portal** (WDP)'],
+[2021,'E','Published analysis of COVID on low-income New Yorkers'],
+[2021,'P','Launched **Academy for Community Behavioral Health**'],
+[2021,'P','Launched the **Designed by Community** program'],
+[2021,'X','MOFP and CTO to deliver food during COVID'],
+[2021,'X','Launched the community compensation fund',0,B+', 2021 and 2022'],
+[2022,'E','Launched **Mapping Equity Data Tool**'],
+[2022,'E','Launched **Community of Equity Practice**'],
+[2022,'P','Launched **Jobs NYC** (next generation of Working NYC)'],
+[2022,'P','Launched **My File NYC** at PATH Center'],
+[2022,'P','Launched the **Community Navigators Institute**'],
+[2023,'R','Released evaluation of **Mental Health First Aid** (RAND)'],
+[2023,'S','Launched **CUNY CARES** pilot'],
+[2023,'P','Launched **Youth Mental Health Advocates**'],
+[2023,'E','Released the annual **NYC Poverty Measure**',0,Y],
+[2023,'X','Staff member wins Hayes Innovation Prize'],
+[2024,'O','**EDS team** transferred to OTI for city-wide enterprising'],
+[2024,'R','Published case study: PATH Pilot program of **MyFile**'],
+[2024,'S','Engaged New Yorkers and front line staff in **Fair Fares NYC**'],
+[2024,'R','Conducted user research for **My City** and **Child Care** voucher program'],
+[2025,'P','Launched **English Language Learners** pilot in WPP',0,Y+', and “WPP” is a best reading'],
+[2025,'R','Published case study: **Supporting Peer Support & Community Health Workers**'],
+[2025,'P','Launched **Benefits Screening** into Digital Childcare Application',0,Y],
+[2025,'X','Civic Design Forum',0,B+', 2024 and 2025'],
+[2026,'O','NYC Opportunity included in **Economic Justice portfolio**',0,Y],
+[2026,'P','Co-Designed Workforce Program with People with Disabilities',0,Y],
+[2026,'P','Launched **NYC Poverty Atlas**',0,Y],
+[2026,'P','Launched **CUNY CARES** Navigator Portal',0,Y],
+[2026,'S','Launched **HART Connector** with DOHMH',0,Y+', and “DOHMH” is a best reading'],
+[2026,'X','Staff member wins 2026 Hayes Innovation Prize']
+];
+const $=i=>document.getElementById(i),ys=[...Array(21)].map((_,i)=>2006+i),norm=s=>s.toLowerCase().replace(/[^a-z0-9$]/g,'');
+const esc=s=>s.replace(/&/g,'&amp;'),fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const nx=M.filter(m=>m[1]=='X').length;
+$('sum').textContent=`${M.length-nx} printed milestones from 2006 to 2026, plus ${nx} staff additions that people wrote on sticky notes and posted to the wall.`;
+$('chart').innerHTML=ys.map(y=>`<a href="#y${y}" aria-label="${y}, ${M.filter(m=>m[0]==y).length} entries">${M.map((m,i)=>m[0]==y?`<i data-i="${i}" ${m[1]=='X'?'class="n"':`style="background:${T[m[1]][1]}"`}></i>`:'').reverse().join('')}<span><b>${innerWidth>760?y:'’'+String(y).slice(2)}</b></span></a>`).join('');
+$('tl').innerHTML=ys.map(y=>`<section class="yr" id="y${y}"><h2>${y}</h2><div class="g">${M.map((m,i)=>m[0]!=y?'':`<article class="m${m[1]=='X'?' s':''}" data-i="${i}" style="--c:${T[m[1]][1]}"><p>${fmt(m[2])}</p><div class="f">${m[3]?'<span class="star">★ Starred on the wall</span>':''}${m[4]?`<span class="ck">Check: ${m[4]}</span>`:''}<span class="k">${m[1]=='X'?'Staff addition':esc(T[m[1]][0])}</span></div></article>`).join('')}</div></section>`).join('');
+$('typ').innerHTML=Object.entries(T).map(([k,v])=>`<button class="t" data-k="${k}" aria-pressed="false" style="--c:${v[1]}">${esc(v[0])} (${M.filter(m=>m[1]==k).length})</button>`).join('');
+$('thr').innerHTML=['ACCESS NYC','CUNY ASAP','HHS Connect','Jobs-Plus','Poverty Measure','My File','Growing Up NYC'].map(t=>`<button data-q="${t}" aria-pressed="false">${t}</button>`).join('');
+const on=new Set();
+const draw=()=>{const q=norm($('q').value),act=q||on.size;let n=0;
+ const ok=M.map(m=>{const r=(!on.size||on.has(m[1]))&&norm(m[0]+m[2]+T[m[1]][0]).includes(q);n+=r;return r});
+ document.querySelectorAll('.m').forEach(e=>e.hidden=!ok[e.dataset.i]);
+ document.querySelectorAll('#chart i').forEach(e=>e.classList.toggle('off',!ok[e.dataset.i]));
+ document.querySelectorAll('.yr').forEach(e=>e.hidden=!e.querySelector('.m:not([hidden])'));
+ document.querySelectorAll('#typ button').forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.k)));
+ document.querySelectorAll('#thr button').forEach(b=>b.setAttribute('aria-pressed',norm(b.dataset.q)==q));
+ $('cnt').textContent=act?`Showing ${n} of ${M.length} entries`:`Showing all ${M.length} entries`;$('clr').hidden=!act;$('none').hidden=n>0};
+const reset=()=>{on.clear();$('q').value='';draw()};
+$('q').addEventListener('input',draw);$('clr').addEventListener('click',reset);
+$('typ').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k){on.has(k)?on.delete(k):on.add(k);draw()}});
+$('thr').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.q;if(t){$('q').value=norm($('q').value)==norm(t)?'':t;draw()}});
+$('chart').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&document.querySelector(a.getAttribute('href')).hidden)reset()});
+draw();
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}</script></body></html>
