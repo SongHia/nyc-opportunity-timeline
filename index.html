@@ -24,7 +24,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid light-dark(#1746b0,#9db8ff);outline-offset:2px}
 html{scroll-padding-top:16px;scroll-behavior:smooth}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#skip{position:absolute;left:16px;top:-80px;background:#fff;color:#0b1a4a;padding:12px 18px;font-weight:600;z-index:9}#skip:focus{top:12px}
+#tl:focus,.yr h2:focus,#cnt:focus{outline:none}
+#q::placeholder{color:var(--soft);opacity:1}
 </style></head><body>
+<a id="skip" href="#tl">Skip to timeline</a>
 <style>
 header{background:var(--blue);color:#fff;padding-block:clamp(28px,5vw,56px)}
 h1{margin:0;font-weight:700;font-size:clamp(32px,5.4vw,52px);line-height:1.05;letter-spacing:-.025em;max-width:19ch;text-wrap:balance}
@@ -46,6 +50,8 @@ header p{margin:14px 0 0;max-width:62ch;font-size:17px}
 #chart b{font-weight:600}
 @media(max-width:760px){#chart a:not(:nth-child(5n+1)) b{visibility:hidden}#chart span{display:flex;justify-content:center}}
 .hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+#jump{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:15px;font-weight:600}
+#jump select,#jump button{font:inherit;color:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1.5px solid var(--soft);border-radius:8px;background:var(--card)}
 #tools{padding-block:26px 8px;display:grid;gap:16px}
 #tools h2{font-size:15px;font-weight:600;margin:0 0 8px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -58,12 +64,13 @@ header p{margin:14px 0 0;max-width:62ch;font-size:17px}
 </style>
 <main class="in">
 <nav id="chart" aria-label="Jump to a year"></nav>
-<p class="hint">Each block is one entry. Tap a year to jump to it.</p>
+<p class="hint">Each block is one entry. Tap a year to jump to it, or choose one below.</p>
+<form id="jump"><label for="yr">Jump to year</label><select id="yr"></select><button>Go</button></form>
 <section id="tools" aria-label="Filters">
 <div><h2><label for="q">Search</label></h2><input id="q" type="search" placeholder="Program, agency or award" autocomplete="off"></div>
 <div><h2>Follow a program</h2><div class="row" id="thr"></div></div>
 <div><h2>Filter by type</h2><div class="row" id="typ"></div></div>
-<p id="st"><span id="cnt" role="status"></span><button id="clr" hidden>Clear filters</button></p>
+<p id="st"><span id="cnt" role="status" tabindex="-1"></span><button id="clr" hidden>Clear filters</button></p>
 </section>
 <style>
 .yr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding-block:28px;border-top:2px solid var(--ink)}
@@ -86,7 +93,7 @@ footer h2{margin:0 0 10px;font-size:24px}footer p,footer li{max-width:70ch}foote
 footer a,header a{color:#fff;text-underline-offset:3px;font-weight:600}header a:focus-visible,footer a:focus-visible{outline-color:#fff}
 #by{margin:24px 0 0;padding-top:18px;border-top:1px solid #ffffff66;font-size:17px}
 </style>
-<div id="tl"></div><p id="none" hidden>No entries match. Try a shorter search or clear the filters.</p>
+<div id="tl" tabindex="-1"></div><p id="none" hidden>No entries match. Try a shorter search or clear the filters.</p>
 </main>
 <footer><div class="in"><h2>About this transcription</h2><ul>
 <li>This is an unofficial copy, transcribed from photos of the office’s timeline wall. Wording and milestone types follow the printed cards.</li>
@@ -198,7 +205,7 @@ const esc=s=>s.replace(/&/g,'&amp;'),fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>
 const nx=M.filter(m=>m[1]=='X').length;
 $('sum').textContent=`${M.length-nx} printed milestones from 2006 to 2026, plus ${nx} staff additions that people wrote on sticky notes and posted to the wall.`;
 $('chart').innerHTML=ys.map(y=>`<a href="#y${y}" aria-label="${y}, ${M.filter(m=>m[0]==y).length} entries">${M.map((m,i)=>m[0]==y?`<i data-i="${i}" ${m[1]=='X'?'class="n"':`style="background:${T[m[1]][1]}"`}></i>`:'').reverse().join('')}<span><b>${innerWidth>760?y:'’'+String(y).slice(2)}</b></span></a>`).join('');
-$('tl').innerHTML=ys.map(y=>`<section class="yr" id="y${y}"><h2>${y}</h2><div class="g">${M.map((m,i)=>m[0]!=y?'':`<article class="m${m[1]=='X'?' s':''}" data-i="${i}" style="--c:${T[m[1]][1]}"><p>${fmt(m[2])}</p><div class="f">${m[3]?'<span class="star">★ Starred on the wall</span>':''}${m[4]?`<span class="ck">Check: ${m[4]}</span>`:''}<span class="k">${m[1]=='X'?'Staff addition':esc(T[m[1]][0])}</span></div></article>`).join('')}</div></section>`).join('');
+$('tl').innerHTML=ys.map(y=>`<section class="yr" id="y${y}"><h2 tabindex="-1">${y}</h2><div class="g">${M.map((m,i)=>m[0]!=y?'':`<article class="m${m[1]=='X'?' s':''}" data-i="${i}" style="--c:${T[m[1]][1]}"><p>${fmt(m[2])}</p><div class="f">${m[3]?'<span class="star">★ Starred on the wall</span>':''}${m[4]?`<span class="ck">Check: ${m[4]}</span>`:''}<span class="k">${m[1]=='X'?'Staff addition':esc(T[m[1]][0])}</span></div></article>`).join('')}</div></section>`).join('');
 $('typ').innerHTML=Object.entries(T).map(([k,v])=>`<button class="t" data-k="${k}" aria-pressed="false" style="--c:${v[1]}">${esc(v[0])} (${M.filter(m=>m[1]==k).length})</button>`).join('');
 $('thr').innerHTML=['ACCESS NYC','CUNY ASAP','HHS Connect','Jobs-Plus','Poverty Measure','My File','Growing Up NYC'].map(t=>`<button data-q="${t}" aria-pressed="false">${t}</button>`).join('');
 const on=new Set();
@@ -211,7 +218,9 @@ const draw=()=>{const q=norm($('q').value),act=q||on.size;let n=0;
  document.querySelectorAll('#thr button').forEach(b=>b.setAttribute('aria-pressed',norm(b.dataset.q)==q));
  $('cnt').textContent=act?`Showing ${n} of ${M.length} entries`:`Showing all ${M.length} entries`;$('clr').hidden=!act;$('none').hidden=n>0};
 const reset=()=>{on.clear();$('q').value='';draw()};
-$('q').addEventListener('input',draw);$('clr').addEventListener('click',reset);
+$('q').addEventListener('input',draw);$('clr').addEventListener('click',()=>{reset();$('cnt').focus()});
+$('yr').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
+$('jump').addEventListener('submit',e=>{e.preventDefault();const s=$('y'+$('yr').value);if(s.hidden)reset();s.scrollIntoView();s.querySelector('h2').focus({preventScroll:true})});
 $('typ').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k){on.has(k)?on.delete(k):on.add(k);draw()}});
 $('thr').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.q;if(t){$('q').value=norm($('q').value)==norm(t)?'':t;draw()}});
 $('chart').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&document.querySelector(a.getAttribute('href')).hidden)reset()});
